@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Percentage Calculator ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;display:flex;align-items:center;justify-content:center;
+font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffe1ec,#ffb6d0);color:#54243a}
+.card{width:100%;max-width:390px;background:white;padding:28px 22px;border-radius:24px;text-align:center;box-shadow:0 12px 35px #9b315533}
+.heart{font-size:48px}h1{color:#e83e79;margin:8px 0}p{color:#8c6476}
+label{display:block;text-align:left;font-weight:bold;margin:16px 0 7px}
+input{width:100%;padding:14px;border:2px solid #ffd0df;border-radius:12px;font-size:16px;outline:none}
+input:focus{border-color:#e83e79}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#e83e79;color:white;font-size:17px;font-weight:bold;margin-top:18px}
+#result{display:none;margin-top:22px;padding:18px;background:#fff0f5;border-radius:16px}
+#score{font-size:52px;font-weight:bold;color:#e83e79;margin:10px}
+.track{height:14px;background:#f6cbd9;border-radius:20px;overflow:hidden}
+#fill{height:100%;width:0;background:#e83e79;transition:width .7s}
+#again{background:#fff;color:#e83e79;border:2px solid #ffd0df}
+.small{font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="heart">💘</div>
+  <h1>Love Calculator</h1>
+  <p>Find out your fun love-match percentage!</p>
+
+  <form id="calculator">
+    <label for="name1">Your name</label>
+    <input id="name1" type="text" placeholder="Enter your name" maxlength="40" required>
+    <label for="name2">Your crush's / partner's name</label>
+    <input id="name2" type="text" placeholder="Enter their name" maxlength="40" required>
+    <button type="submit">Calculate Love ❤️</button>
+  </form>
+
+  <div id="result" aria-live="polite">
+    <div id="pair"></div>
+    <div id="score">0%</div>
+    <div class="track"><div id="fill"></div></div>
+    <p id="message"></p>
+    <button type="button" id="again">Try Again 💕</button>
+  </div>
+  <p class="small">Just for fun ❤️ This percentage is not a real measure of love or compatibility.</p>
+</div>
+<script>
+(function(){
+  const form = document.getElementById('calculator');
+  const result = document.getElementById('result');
+  const name1 = document.getElementById('name1');
+  const name2 = document.getElementById('name2');
+
+  function getScore(a,b){
+    const pair = [a.trim().toLowerCase(), b.trim().toLowerCase()].sort().join('|');
+    let hash = 0;
+    for(let i=0;i<pair.length;i++){
+      hash = (hash * 31 + pair.charCodeAt(i)) >>> 0;
+    }
+    return hash % 101;
+  }
+
+  form.addEventListener('submit', function(event){
+    event.preventDefault();
+    const a = name1.value.trim();
+    const b = name2.value.trim();
+    if(!a || !b){ alert('Please enter both names!'); return; }
+
+    const score = getScore(a,b);
+    document.getElementById('pair').textContent = a + ' ❤️ ' + b;
+    document.getElementById('score').textContent = score + '%';
+    document.getElementById('message').textContent =
+      score >= 90 ? 'A match made of stardust! 💞' :
+      score >= 75 ? 'That is a sweet-looking match! 💖' :
+      score >= 50 ? 'There may be a little spark! 💗' :
+      score >= 25 ? 'A little mystery keeps things interesting! 💕' :
+      'Keep the friendship glowing! 🌷';
+
+    result.style.display = 'block';
+    document.getElementById('fill').style.width = score + '%';
+  });
+
+  document.getElementById('again').addEventListener('click', function(){
+    form.reset();
+    result.style.display = 'none';
+    document.getElementById('fill').style.width = '0%';
+    name1.focus();
+  });
+})();
+</script>
+</body>
+</html>
